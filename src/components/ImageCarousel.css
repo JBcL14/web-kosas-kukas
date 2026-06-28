@@ -1,0 +1,144 @@
+/* ── Base carousel ── */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── Main image frame ── */
+.carousel__main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.carousel--large .carousel__main {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+/* ── Arrow buttons ── */
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(251,247,240,0.9);
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.carousel--large .carousel__arrow {
+  width: 44px;
+  height: 44px;
+}
+
+.carousel__arrow:hover {
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.carousel__arrow--left  { left: 10px; }
+.carousel__arrow--right { right: 10px; }
+
+/* ── Counter badge ── */
+.carousel__counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(44,36,32,0.6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Dots (small carousel) ── */
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.carousel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  padding: 0;
+}
+
+.carousel__dot--active {
+  background: var(--wood);
+  width: 18px;
+  border-radius: 3px;
+}
+
+/* ── Thumbnails (large carousel) ── */
+.carousel__thumbs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.carousel__thumbs::-webkit-scrollbar { display: none; }
+
+.carousel__thumb {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--cream-dark);
+  position: relative;
+}
+
+.carousel__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel__thumb:hover {
+  border-color: var(--wood-light);
+}
+
+.carousel__thumb--active {
+  border-color: var(--wood-dark);
+  box-shadow: 0 0 0 2px rgba(139,94,60,0.3);
+}
+
+@media (max-width: 480px) {
+  .carousel__thumb { width: 60px; height: 60px; }
+}
